@@ -1,0 +1,25 @@
+.portfolio-return {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 32px;
+  margin-inline-start: clamp(16px, 3.4vw, 60px);
+  padding-inline: 4px;
+  color: var(--ink, #28332c);
+  font: 500 12px/1.4 system-ui, sans-serif;
+  text-decoration: none;
+}
+.portfolio-return:hover, .portfolio-return:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.portfolio-return:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.skip:focus:has(+ .portfolio-return) {
+  position: absolute;
+  inset: 0 clamp(16px, 3.4vw, 60px) auto auto;
+  padding: 0 4px;
+  line-height: 32px;
+}
