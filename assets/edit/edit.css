@@ -1,0 +1,621 @@
+.make-cut,
+.edit button,
+.edit label,
+.edit #cut-visit,
+.edit h2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.make-cut {
+  font-size: 15px;
+  font-weight: 650;
+  min-height: 44px;
+  color: var(--light);
+  white-space: nowrap;
+  text-underline-offset: 0.2em;
+}
+.make-cut:hover {
+  text-decoration: underline;
+}
+.make-cut svg {
+  width: 18px;
+}
+#gallery [data-lens="motion"] .card-foot {
+  color: var(--rust);
+}
+#gallery [data-lens="motion"] a:hover {
+  text-decoration: none;
+}
+#gallery [data-lens="motion"]:hover .card-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (min-width: 801px) {
+  #gallery[aria-labelledby="work-tab-motion"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1000px) {
+  .make-cut {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .transport {
+    gap: 5px;
+  }
+}
+@media (max-width: 375px) {
+  .make-cut svg,
+  #play-reel small {
+    display: none;
+  }
+  #play-reel {
+    min-width: 123px;
+    padding-inline: 10px;
+  }
+  .make-cut {
+    margin-left: auto;
+  }
+}
+@media (max-width: 800px) {
+  .make-cut {
+    margin-left: auto;
+  }
+}
+dialog.edit {
+  --line: #2c394a;
+  --bright: #ffbc92;
+  --sub: #becbda;
+  --night: #060e19;
+  color-scheme: dark;
+  overflow: auto;
+  background: var(--night);
+  color: var(--paper);
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  scrollbar-color: #63768c var(--night);
+}
+.edit::backdrop {
+  background: var(--night);
+}
+.edit .shell {
+  width: min(92%, 1376px, 165vh);
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+.edit button,
+.edit label,
+.edit select,
+.edit a {
+  font: 630 15px/1.15 var(--sans);
+  letter-spacing: -0.015em;
+  cursor: pointer;
+}
+.edit .mark {
+  color: var(--night);
+  font-weight: 800;
+  background: var(--paper);
+}
+.edit .mark span {
+  color: var(--rust);
+}
+.edit button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.edit button:not(:disabled):hover {
+  color: var(--bright);
+  text-decoration: none;
+}
+.edit button:disabled {
+  opacity: 0.54;
+  cursor: default;
+}
+.edit svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.edit-bar {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+  min-height: clamp(67px, 8.5vh, 86px);
+}
+.edit h2 {
+  font-size: 24px;
+  letter-spacing: -0.035em;
+  margin: 0 auto 0 0;
+  gap: 14px;
+  font-weight: 660;
+}
+.edit #editor-name:focus {
+  outline: none;
+}
+.edit h3 {
+  font-size: clamp(21px, 1.95vw, 31px);
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.edit #close-cut {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+  min-width: 48px;
+}
+.edit #close-cut svg {
+  width: 25px;
+  height: 25px;
+}
+.edit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
+  gap: clamp(32px, 4.2vw, 72px);
+  padding-top: clamp(22px, 3.35vh, 40px);
+}
+.edit-preview {
+  position: relative;
+  isolation: isolate;
+  background: black;
+  aspect-ratio: 16/9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.edit-preview video {
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+}
+#stage-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  color: #111b26;
+  background: #fff9edec;
+  border: 1px solid #fff6;
+  box-shadow: 0 5px 22px #01061550;
+}
+#stage-play svg {
+  width: 26px;
+  height: 26px;
+  stroke: none;
+  fill: currentColor;
+}
+#stage-play:hover {
+  color: var(--night);
+  background: var(--bright);
+}
+#cut-wait {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 9px 13px;
+  border-radius: 3px;
+  color: #fff;
+  background: #050c1aea;
+  font-weight: 620;
+  white-space: nowrap;
+}
+.edit-controls {
+  display: flex;
+  align-items: center;
+  height: 54px;
+  gap: 10px;
+  color: var(--sub);
+  font: 13px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+#cut-play {
+  color: var(--paper);
+  margin-left: -11px;
+}
+#cut-play svg {
+  fill: currentColor;
+  stroke: none;
+  width: 17px;
+}
+#cut-full {
+  margin-right: -11px;
+}
+#cut-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  width: 40%;
+  height: 44px;
+  cursor: pointer;
+  margin: 0 4px;
+  background: linear-gradient(
+      to right,
+      var(--bright) var(--at),
+      #58677a var(--at)
+    )
+    no-repeat center/100% 3px;
+}
+#cut-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 20px;
+  background: var(--bright);
+}
+#cut-seek::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 20px;
+  background: var(--bright);
+  border: 0;
+}
+.strip-head,
+.edit-output {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.strip-head {
+  margin: 7px 0 9px;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+.edit #mix-cut {
+  color: var(--sub);
+  font-size: 14px;
+}
+#mix-cut svg {
+  width: 17px;
+}
+.edit-track,
+.edit-options {
+  display: grid;
+}
+.edit-track {
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 44px minmax(0, 1fr);
+}
+.edit button.shot,
+.edit-options button {
+  display: block;
+  text-align: left;
+  min-width: 0;
+}
+.edit-track button div,
+.edit-options button div {
+  position: relative;
+  border-radius: 3px;
+  isolation: isolate;
+}
+.edit-track img,
+.edit-options img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.edit-track img {
+  aspect-ratio: 2.24;
+}
+.edit-track button span,
+.edit-options button span {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(13px, 1.08vw, 16px);
+  line-height: 1.25;
+}
+.edit button b {
+  position: absolute;
+  inset: 6px auto auto 6px;
+  background: #101926eb;
+  color: #fff;
+  border-radius: 2px;
+  font: 14px/24px var(--mono);
+  text-align: center;
+  width: 24px;
+}
+.edit button b:empty {
+  display: none;
+}
+.edit .shot[aria-pressed="true"] div,
+.edit-options .chosen div {
+  outline: 2px solid var(--bright);
+  outline-offset: 3px;
+}
+.edit .shot[aria-pressed="true"] span,
+.edit-options .chosen span,
+#cut-target {
+  color: var(--bright);
+}
+.edit .shot[aria-pressed="true"] b,
+.edit-options button[aria-pressed="true"] b {
+  background: var(--bright);
+  color: var(--night);
+}
+.edit .shot.current div:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--progress);
+  height: 4px;
+  background: var(--bright);
+}
+.edit .swap-shot {
+  margin-bottom: 26px;
+  color: #b4c2d4;
+}
+.edit .swap-shot svg {
+  width: 19px;
+}
+.edit .edit-output {
+  gap: 12px;
+  margin-top: 20px;
+}
+.edit select {
+  padding: 10px 29px 10px 12px;
+  border: 1px solid #526176;
+  border-radius: 4px;
+  background-color: #101c2a;
+  color: var(--paper);
+  height: 44px;
+}
+#cut-score {
+  margin-right: auto;
+}
+#save-cut {
+  background: var(--bright);
+  color: var(--night);
+  padding: 0 20px;
+  border-radius: 4px;
+  font-weight: 740;
+  height: 48px;
+}
+#save-cut:hover {
+  background: var(--paper);
+  color: var(--night);
+}
+#cut-status {
+  color: var(--sub);
+  font-size: 14px;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+#manual-link {
+  background: var(--night);
+  color: var(--paper);
+  border: 1px solid var(--dim);
+  padding: 6px;
+  width: 100%;
+}
+.edit-library p {
+  margin: 8px 0 21px;
+  color: var(--sub);
+  font-size: clamp(14px, 1.13vw, 16px);
+  line-height: 1.38;
+}
+.edit-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vh, 24px) clamp(12px, 1.15vw, 20px);
+}
+.edit #cut-visit {
+  color: var(--bright);
+  margin-top: 17px;
+  min-height: 44px;
+}
+#cut-visit span {
+  margin-left: -5px;
+}
+#cut-visit svg {
+  width: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .edit-options button:hover img,
+  .edit-track .shot:hover img {
+    filter: brightness(1.18);
+  }
+  .edit-options img,
+  .edit-track img {
+    transition: filter 0.18s ease-out;
+  }
+}
+@media (max-width: 1100px) {
+  .edit .shell {
+    width: 94%;
+  }
+  .edit-layout {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+  }
+  .edit .edit-options {
+    gap: 16px 12px;
+  }
+  .edit-track img {
+    aspect-ratio: 1.9;
+  }
+  .edit h3 {
+    font-size: 23px;
+  }
+  .edit-controls {
+    gap: 6px;
+  }
+  .edit .edit-options span,
+  .edit-track button span {
+    font-size: 13px;
+  }
+}
+@media (min-width: 801px) and (max-height: 650px) {
+  .edit .shell {
+    width: min(94%, 1050px);
+  }
+}
+@media (max-width: 900px) {
+  .edit .shell {
+    width: min(92%, 640px);
+  }
+  .edit-layout {
+    display: block;
+    padding-top: 18px;
+  }
+  .edit-bar {
+    min-height: 62px;
+    gap: 12px;
+  }
+  .edit h2 {
+    font-size: 21px;
+    gap: 10px;
+  }
+  .edit #close-cut {
+    padding: 0;
+    border: 0;
+    margin-right: -9px;
+    min-width: 44px;
+  }
+  .edit .mark {
+    font-size: 19px;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+  }
+  .edit .edit-library {
+    margin-top: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .edit-library p {
+    margin: 6px 0 16px;
+  }
+  .edit-track img {
+    aspect-ratio: 1.85;
+  }
+  .edit-track button span,
+  .edit-options button span {
+    margin-top: 7px;
+  }
+  .edit .strip-head {
+    margin: 0 0 8px;
+    padding-top: 0;
+    border: 0;
+  }
+  .edit-controls {
+    height: 44px;
+  }
+  .edit-output label {
+    font-size: 0;
+    gap: 0;
+  }
+  .edit #save-cut {
+    padding: 0 12px;
+    height: 44px;
+  }
+  #cut-status:empty {
+    margin: 0;
+  }
+  #stage-play {
+    width: 52px;
+    height: 52px;
+  }
+  .edit button b {
+    font-size: 12px;
+    line-height: 21px;
+    width: 21px;
+    inset: 4px auto auto 4px;
+  }
+  .edit .edit-output {
+    margin-top: 14px;
+    gap: 8px;
+  }
+  .edit select {
+    padding: 8px;
+  }
+  .edit .edit-track {
+    grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(
+        0,
+        1fr
+      );
+  }
+  .edit .swap-shot {
+    min-width: 36px;
+  }
+  .edit .edit-controls {
+    gap: 3px;
+    font-size: 12px;
+  }
+  .edit button#read-film {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .edit h3 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 520px) {
+  .edit .edit-track span,
+  .edit .edit-options span {
+    font-size: clamp(11px, 3.2vw, 14px);
+    letter-spacing: -0.025em;
+  }
+  .edit-track img {
+    aspect-ratio: 1.52;
+  }
+}
+@media (max-width: 374px) {
+  .edit #read-film svg,
+  .edit #save-cut svg,
+  .edit-output label {
+    display: none;
+  }
+  .edit h2 {
+    font-size: 18px;
+  }
+  .edit .edit-output {
+    gap: 5px;
+  }
+  .edit .edit-track {
+    grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) 30px minmax(
+        0,
+        1fr
+      );
+  }
+  .edit .swap-shot {
+    min-width: 30px;
+  }
+  .edit .edit-controls {
+    gap: 0;
+  }
+  .edit .edit-track span {
+    font-size: 11px;
+    text-wrap: balance;
+  }
+}
+#gallery a.card-open.play-link {
+  position: static;
+  display: block;
+  color: var(--ink);
+  white-space: normal;
+  text-decoration: none;
+}
+#gallery .card-open.play-link:focus-visible:after {
+  outline: 3px solid var(--rust);
+  outline-offset: 4px;
+}

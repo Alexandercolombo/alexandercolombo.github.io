@@ -93,7 +93,7 @@ h1 span,.section-head h2 span,dialog h2 span{color:var(--rust)}
 .card-photo{display:block;aspect-ratio:1.98;background:#e2e3d8;overflow:hidden;border-radius:3px;box-shadow:inset 0 0 0 1px #0002}
 .card-photo img{transition:transform .24s ease-out}
 .card:hover .card-photo img{transform:scale(1.03)}
-.card:nth-child(13) .card-photo img{object-fit:contain;background:#eeeee5}
+.card [data-project="liquid"] .card-photo img{object-fit:contain;background:#eeeee5}
 .card-meta{display:block;color:var(--rust);margin-top:13px;font-size:10px;font-weight:550;line-height:1.5}
 .card-title{display:block;font-size:clamp(21px,1.7vw,28px);font-weight:650;line-height:1.12;letter-spacing:-.045em;margin:5px 0 8px;text-wrap:pretty}
 .card p,.note-columns p,.principles p,.system-head>p,.resume-body p,.resume-body li{color:var(--soft)}
