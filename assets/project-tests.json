@@ -5,14 +5,14 @@
     "suites": [
       {
         "suite": "tests/film.test.cjs",
-        "passed": 77
+        "passed": 79
       },
       {
         "suite": "tests/png_test.py",
         "passed": 15
       }
     ],
-    "passed": 92,
+    "passed": 94,
     "failed": 0
   },
   {
@@ -45,10 +45,10 @@
     "suites": [
       {
         "suite": "tests/*.test.mjs",
-        "passed": 103
+        "passed": 108
       }
     ],
-    "passed": 103,
+    "passed": 108,
     "failed": 0
   },
   {
@@ -93,10 +93,10 @@
     "suites": [
       {
         "suite": "tests/*.test.mjs",
-        "passed": 98
+        "passed": 103
       }
     ],
-    "passed": 98,
+    "passed": 103,
     "failed": 0
   },
   {

@@ -5,9 +5,14 @@ if (location.protocol === 'file:') {
   const templates = [...document.querySelectorAll('template')];
   for (const root of [document, ...templates.map(template => template.content)]) {
     for (const link of root.querySelectorAll('.play-link')) {
-      link.setAttribute('href', link.getAttribute('href') + 'index.html');
+      link.setAttribute('href', link.getAttribute('href').replace(/\/(?=#|$)/, '/index.html'));
     }
   }
+}
+
+if (location.protocol === 'file:') {
+  const link = document.querySelector('.suite-record a[data-record]');
+  if (link) link.href = URL.createObjectURL(new Blob([link.dataset.record], {type:'application/json'}));
 }
 
 const cards = [...document.querySelectorAll('.card')];
@@ -41,12 +46,46 @@ for (const list of document.querySelectorAll('[role="tablist"]')) {
 }
 
 const slides = [...document.querySelectorAll('.slide')];
+const strip = document.querySelector('.ticks');
+strip.removeAttribute('aria-hidden');
+strip.setAttribute('role','group');
+strip.setAttribute('aria-label','Jump to a flagship');
 let current = 0;
-function step(direction) {
+const selectors = slides.map((slide, i) => {
+  const button = document.createElement('button');
+  const thumb = slide.querySelector('img').cloneNode();
+  const title = slide.querySelector('h2').textContent;
+  thumb.alt = '';
+  thumb.loading = 'eager';
+  button.title = title;
+  button.setAttribute('aria-label', 'Show ' + title);
+  button.setAttribute('aria-pressed', String(i === 0));
+  button.addEventListener('click', () => showSlide(i));
+  button.addEventListener('keydown', event => {
+    const next = {ArrowLeft:(i + slides.length - 1) % slides.length, ArrowRight:(i + 1) % slides.length, Home:0, End:slides.length - 1}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    showSlide(next);
+    selectors[next].focus();
+  });
+  button.append(thumb);
+  strip.append(button);
+  return button;
+});
+function showSlide(i) {
   slides[current].hidden = true;
-  current = (current + direction + slides.length) % slides.length;
+  selectors[current].setAttribute('aria-pressed','false');
+  current = i;
   slides[current].hidden = false;
+  selectors[current].setAttribute('aria-pressed','true');
+  const box = selectors[current].getBoundingClientRect();
+  const rail = strip.getBoundingClientRect();
+  if (box.left < rail.left) strip.scrollLeft -= rail.left - box.left + 2;
+  else if (box.right > rail.right) strip.scrollLeft += box.right - rail.right + 2;
   document.querySelector('.plate-count').textContent = [current + 1, slides.length].map(v => String(v).padStart(2, '0')).join(' / ');
+}
+function step(direction) {
+  showSlide((current + direction + slides.length) % slides.length);
 }
 document.querySelector('[aria-label="Previous flagship"]').addEventListener('click', () => step(-1));
 document.querySelector('[aria-label="Next flagship"]').addEventListener('click', () => step(1));
@@ -94,7 +133,9 @@ dialog.addEventListener('click', event => {
 dialog.addEventListener('close', () => {
   if (dialog.open) return;
   note.replaceChildren();
-  opener?.focus({preventScroll:true});
+  // Native dialogs restore focus before the queued close event. Respect
+  // a tab or another control the visitor has already moved to.
+  if (document.activeElement === document.body) opener?.focus({preventScroll:true});
 });
 function updateHandoff() {
   const reviewed = note.querySelector('[data-check="review"]').checked;
