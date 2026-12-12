@@ -1,0 +1,277 @@
+/* Instrument viewer */
+.viewer {
+  box-shadow:
+    0 2px 0 #111d15,
+    0 6px 0 -2px #cbc9b7,
+    0 16px 30px -21px #19271cbc;
+}
+.viewer-head {
+  padding-block: 0;
+  min-height: 43px;
+  gap: 9px;
+}
+.viewer-head > span:first-child {
+  margin-right: auto;
+}
+.motion-toggle {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  color: #ffdaad;
+  font: 12px var(--mono);
+  padding: 0 10px;
+  min-height: 42px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.motion-toggle:before {
+  content: attr(data-symbol);
+  font: 13px/1 var(--sans);
+}
+.plate-count {
+  text-align: right;
+  min-width: 60px;
+}
+.specimen video.study-cut {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.26s ease-out;
+}
+.specimen video.ready {
+  opacity: 1;
+}
+.viewer .ticks img {
+  transition: opacity 0.17s;
+  opacity: 0.76;
+}
+.viewer .ticks button[aria-pressed="true"] {
+  border-color: #ffcf9c;
+  box-shadow: 0 2px 0 #efa975;
+}
+.viewer .ticks button:is(:focus-visible, :hover, [aria-pressed="true"]) img {
+  opacity: 1;
+}
+.viewer .stepper button {
+  min-height: 40px;
+}
+.viewer .stepper svg {
+  width: 19px;
+  height: 19px;
+}
+.viewer-head i {
+  transform: rotate(45deg);
+}
+@container (max-width:430px) {
+  .viewer .viewer-head {
+    padding-inline: 10px;
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
+  .motion-toggle {
+    padding-inline: 3px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .plate-count {
+    min-width: 0;
+  }
+}
+@container (max-width:320px) {
+  .viewer-head > span:first-child i {
+    display: none;
+  }
+  .viewer .viewer-head {
+    padding-inline: 7px;
+    font-size: 8px;
+  }
+  .motion-toggle {
+    font-size: 10px;
+  }
+}
+@media (min-width: 1100px) {
+  .hero {
+    padding-block: clamp(44px, 4.1vw, 68px);
+  }
+  .intro .thesis {
+    max-width: 26em;
+    text-wrap: pretty;
+  }
+  .viewer .viewer-foot {
+    padding-top: 12px;
+    padding-bottom: 15px;
+  }
+  .viewer .ticks button {
+    height: 46px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slide:not([hidden]) .specimen > img {
+    animation: focus-plate 0.34s cubic-bezier(0.2, 0.6, 0.3, 1);
+  }
+  .card:hover .card-photo img,
+  .card-open:focus-visible .card-photo img {
+    transform: scale(1.045);
+  }
+  .card-photo img {
+    transition: transform 0.42s cubic-bezier(0.2, 0.6, 0.3, 1);
+  }
+  .view-switch button {
+    transition:
+      color 0.16s,
+      background-color 0.16s;
+  }
+  dialog[open] {
+    animation: open-plate 0.18s ease-out;
+  }
+}
+@keyframes focus-plate {
+  from {
+    opacity: 0.6;
+    transform: scale(1.025);
+  }
+}
+@keyframes open-plate {
+  from {
+    transform: translateY(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer .ticks img,
+  .specimen video.study-cut {
+    transition: none;
+  }
+}
+/* Let the evidence fill the screen at its native proportions. */
+.evidence-pic {
+  position: relative;
+}
+.open-proof {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 8px;
+}
+.open-proof svg {
+  box-sizing: content-box;
+  padding: 9px;
+  background: #17241bea;
+  color: white;
+  border: 1px solid #fff7;
+  border-radius: 3px;
+}
+.open-proof:focus-visible {
+  outline-offset: -4px;
+}
+.proof-view[open] {
+  width: min(1460px, 96vw);
+  height: 92dvh;
+  max-height: 96dvh;
+  max-width: 96vw;
+  background: #17241e;
+  color: #fff8ea;
+  border-color: #465449;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.proof-view::backdrop {
+  background: #0a100dd9;
+}
+.proof-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px;
+}
+.proof-tools strong {
+  margin-right: auto;
+  font: 600 16px/1.25 var(--sans);
+}
+.proof-tools button {
+  min-height: 44px;
+  min-width: 44px;
+  font: 13px var(--mono);
+  color: #ffdaa8;
+  white-space: nowrap;
+}
+.proof-tools button:last-child {
+  font: 26px/1 var(--sans);
+  color: white;
+}
+.proof-pan {
+  overflow: auto;
+  background: #101a15;
+  overscroll-behavior: contain;
+  display: flex;
+}
+.proof-pan:focus-visible {
+  outline-offset: -4px;
+}
+.proof-pan img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+  flex: none;
+}
+.proof-pan.zoomed img {
+  width: max(140%, 900px);
+  height: auto;
+  margin: auto;
+  cursor: zoom-out;
+  max-width: none;
+}
+.proof-view p {
+  font: 13px/1.5 var(--mono);
+  padding: 14px 18px;
+  max-height: 22dvh;
+  overflow: auto;
+}
+@media (max-width: 560px) {
+  .proof-tools {
+    padding: 4px 9px;
+    gap: 6px;
+  }
+  .proof-tools strong {
+    font-size: 14px;
+  }
+  .proof-view p {
+    font-size: 12px;
+  }
+  .view-switch button {
+    font-size: 12px;
+    padding: 8px 9px;
+    min-height: 39px;
+  }
+  .evidence-pic > img {
+    height: clamp(174px, 54vw, 272px);
+  }
+}
+
+.specimen {
+  touch-action: pan-y pinch-zoom;
+}
+.study-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #ffd19f;
+  box-shadow: 0 0 1px #19231dbf;
+  transform-origin: left;
+  transition: transform 0.24s linear;
+  pointer-events: none;
+}

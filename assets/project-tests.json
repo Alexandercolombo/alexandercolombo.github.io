@@ -57,10 +57,10 @@
     "suites": [
       {
         "suite": "tests/*.test.mjs",
-        "passed": 152
+        "passed": 157
       }
     ],
-    "passed": 152,
+    "passed": 157,
     "failed": 0
   },
   {
@@ -69,10 +69,10 @@
     "suites": [
       {
         "suite": "tests/physics.test.mjs",
-        "passed": 109
+        "passed": 117
       }
     ],
-    "passed": 109,
+    "passed": 117,
     "failed": 0
   },
   {
@@ -81,10 +81,10 @@
     "suites": [
       {
         "suite": "test/*.test.mjs",
-        "passed": 123
+        "passed": 130
       }
     ],
-    "passed": 123,
+    "passed": 130,
     "failed": 0
   },
   {
