@@ -110,6 +110,7 @@
         if (
           visible &&
           !document.hidden &&
+          document.querySelector("#motion-film").paused &&
           !document.querySelector("dialog[open]")
         )
           start();

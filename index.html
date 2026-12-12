@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4ed"><meta name="description" content="Alex Colombo builds web products, diagnostic simulations and human-reviewed automation. Inspect project evidence or print a role-specific résumé."><title>Alex Colombo | Engineering &amp; Systems</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#060e19"><meta name="description" content="Alex Colombo builds web products, diagnostic simulations and human-reviewed automation. Inspect project evidence or print a role-specific résumé."><title>Alex Colombo | Engineering &amp; Systems</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alex Colombo">
 <meta property="og:url" content="https://alexandercolombo.github.io/">
 <meta property="og:title" content="Alex Colombo | Engineering &amp; Systems">
-<meta property="og:description" content="Play eight engineering simulations, explore the work behind them, and download a role-specific résumé.">
+<meta property="og:description" content="Watch six projects in 30 seconds, then step into any scene to try it. Explore the engineering and download a résumé.">
 <meta property="og:image" content="https://alexandercolombo.github.io/assets/og/portfolio.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The photographic enlarger, a pocket watch movement and the two-stage canal.">
+<meta property="og:image:alt" content="Alex Colombo’s project reel opens with a whale made of light above a river at dusk.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Alex Colombo | Engineering &amp; Systems">
-<meta name="twitter:description" content="Play eight engineering simulations, explore the work behind them, and download a role-specific résumé.">
+<meta name="twitter:description" content="Watch six projects in 30 seconds, then step into any scene to try it. Explore the engineering and download a résumé.">
 <meta name="twitter:image" content="https://alexandercolombo.github.io/assets/og/portfolio.jpg">
-<meta name="twitter:image:alt" content="The photographic enlarger, a pocket watch movement and the two-stage canal.">
+<meta name="twitter:image:alt" content="Alex Colombo’s project reel opens with a whale made of light above a river at dusk.">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
 <script type="application/ld+json">
 {
@@ -49,9 +49,65 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/gallery.css"><script defer src="assets/gallery.js"></script><link rel="stylesheet" href="assets/afterlight.css"><script defer src="assets/afterlight.js"></script></head>
-<body id="top"><a class="skip" href="#work">Skip to projects</a><div class="shell"><header class="mast"><a class="identity" href="#top"><span class="mark" aria-hidden="true">ac<span>.</span></span>Engineering portfolio</a><nav aria-label="Main"><a href="#work">Projects</a><a href="#systems">How I build</a><a href="#resume">Résumé</a></nav><span class="location"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Zm-5 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg> New York Metro</span></header>
-<main><section class="hero" aria-labelledby="hero-name"><div class="intro"><p class="eyebrow"><i></i> Engineering &amp; systems</p><h1 id="hero-name">Alex <br>Colombo<span>.</span></h1><p class="thesis">I build web products and diagnostic simulations that make complex systems easier to inspect, operate and repair.</p><div class="actions"><a class="primary" href="#work">Explore projects <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a><button type="button" class="film-open"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7Z"/></svg> Watch 25s film</button></div></div>
+<link rel="stylesheet" href="assets/gallery.css"><script defer src="assets/gallery.js"></script><link rel="stylesheet" href="assets/afterlight.css"><script defer src="assets/afterlight.js"></script><link rel="stylesheet" href="assets/reel/stage.css"><script defer src="assets/reel/stage.js"></script></head>
+<body id="top"><a class="skip" href="#work">Skip to projects</a><div class="cinema" id="reel"><div class="shell"><header class="mast"><a class="identity" href="#top"><span class="mark" aria-hidden="true">ac<span>.</span></span>Engineering portfolio</a><nav aria-label="Main"><a href="#work">Projects</a><a href="#systems">How I build</a><a href="#resume">Résumé</a></nav><span class="location"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Zm-5 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg> New York Metro</span></header><section class="screening" aria-label="In Motion, a 30-second project reel">
+  <div class="projection">
+    <div class="picture">
+      <video id="motion-film" playsinline preload="none" poster="assets/reel/poster.jpg" src="assets/reel/reel.mp4" aria-label="In Motion. Six projects with original instrumental music." aria-describedby="reel-notes"></video>
+      <img id="still" src="assets/reel/skyletter.jpg" alt="" hidden>
+    </div>
+    <div class="credit">
+      <h1 id="hero-name">Alex <br>Colombo<span>.</span></h1>
+      <p>I build software you can explore, from a working pipe organ to a sky you can draw in.</p>
+      <div class="transport">
+        <button id="play-reel" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>
+          <span>Play reel</span><small>0:30</small>
+        </button>
+        <button id="audio-reel" type="button" title="Mute" aria-label="Mute">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15.5 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scene-link">
+      <strong>Skyletter</strong>
+      <a id="try-scene" class="play-link" href="play/skyletter/"><span>Shape the lights</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </div>
+  <div class="timeline">
+    <span id="position">0:00</span>
+    <input type="range" id="seek" aria-label="Reel position" min="0" max="30" step="0.1" value="0">
+    <span>0:30</span>
+    <button id="full-reel" type="button" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+  </div>
+  <p id="film-state" role="status"></p>
+  <div class="cuts" role="group" aria-label="Jump to a scene"><button type="button" data-slug="skyletter" data-action="Shape the lights" data-title="Skyletter" data-start="0" aria-pressed="true" aria-label="Skyletter, jump to 0:00">
+<img src="assets/reel/skyletter.jpg" width="432" height="244" alt=""><span>Skyletter</span></button>
+<button type="button" data-slug="organ" data-action="Record a phrase" data-title="Pipe Organ" data-start="5" aria-pressed="false" aria-label="Bell tower, jump to 0:05">
+<img src="assets/reel/organ.jpg" width="432" height="244" alt=""><span>Bell tower</span></button>
+<button type="button" data-slug="darkroom" data-action="Make a test print" data-title="Darkroom ’79" data-start="10" aria-pressed="false" aria-label="Darkroom ’79, jump to 0:10">
+<img src="assets/reel/darkroom.jpg" width="432" height="244" alt=""><span>Darkroom ’79</span></button>
+<button type="button" data-slug="snow-line" data-action="Ride the train" data-title="The Snow Line" data-start="15" aria-pressed="false" aria-label="The Snow Line, jump to 0:15">
+<img src="assets/reel/snow-line.jpg" width="432" height="244" alt=""><span>The Snow Line</span></button>
+<button type="button" data-slug="nightwatch" data-action="Fly to the lighthouse" data-title="Nightwatch" data-start="20" aria-pressed="false" aria-label="Nightwatch, jump to 0:20">
+<img src="assets/reel/nightwatch.jpg" width="432" height="244" alt=""><span>Nightwatch</span></button>
+<button type="button" data-slug="afterlight" data-action="Trace the stars" data-title="Afterlight" data-start="25" aria-pressed="false" aria-label="Afterlight, jump to 0:25">
+<img src="assets/reel/afterlight.jpg" width="432" height="244" alt=""><span>Afterlight</span></button></div>
+  <noscript><a href="assets/reel/reel.mp4">Play In Motion in your video player</a></noscript>
+  <details id="reel-notes">
+    <summary>Scene guide and credits</summary>
+    <ol><li><a class="play-link" href="play/skyletter/">0:00 Skyletter</a> A whale made of 6,656 lights swims over the river, then takes the shape of a butterfly.</li>
+<li><a class="play-link" href="play/pipe-organ-3d/#record-roll">0:05 Pipe Organ</a> A bank of organ pipes gives way to a close-up of brass bells.</li>
+<li><a class="play-link" href="play/darkroom-79/#test-strip">0:10 Darkroom ’79</a> Under a red safelight, an image of a pier emerges in the developer.</li>
+<li><a class="play-link" href="play/snow-line/">0:15 The Snow Line</a> A model train crosses the viaduct. The camera drops to the wheels and follows the train through the pines.</li>
+<li><a class="play-link" href="play/nightwatch/">0:20 Nightwatch</a> A lighthouse beam sweeps across the camera. The aurora shimmers above the water.</li>
+<li><a class="play-link" href="play/starchart-41n/#trails">0:25 Afterlight</a> As the exposure lengthens, points of starlight trace circles around Polaris.</li></ol>
+    <p>In Motion by Alex Colombo. Original instrumental score, no dialogue. Nightwatch and Afterlight use star positions adapted from <a href="https://github.com/astronexus/HYG-Database/tree/c7f7f883fe678cc7680169a50ccd7dcc49b060ce/hyg">David Nash’s HYG v4.1</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Nightwatch reprojects <a href="https://www.eso.org/public/images/eso0932a/">ESO/S. Brunier’s Milky Way</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <a href="assets/reel/reel.mp4" download="Alex-Colombo-In-Motion.mp4">Download the reel (720p)</a>
+  </details>
+</section>
+</div></div>
+<div class="shell"><main><section class="hero" aria-labelledby="mechanisms"><div class="intro"><h2 id="mechanisms">Working models<span>.</span></h2><p class="thesis">I build web products and diagnostic simulations that make complex systems easier to inspect, operate and repair.</p><div class="actions"><a class="primary" href="#work">Explore projects <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a><button type="button" class="film-open"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7Z"/></svg> 25s portfolio tour</button></div></div>
 <section class="viewer" aria-label="Flagship project viewer" aria-roledescription="carousel"><div class="viewer-head"><span><i></i> Flagship studies</span><span class="plate-count" aria-live="polite">01 / 08</span></div><div class="slides"><figure class="slide" >
       <div class="specimen"><img src="assets/thumbs/darkroom.webp" alt="Under the safelight, a negative projects onto the paper held by the easel." loading="eager" decoding="async"></div>
       <figcaption><div><p>Photographic optics <span>/</span> 94 tests</p><h2>Darkroom &#x27;79</h2></div><div class="viewer-actions"><a class="play-link" href="./play/darkroom-79/#test-strip" aria-label="Try a test strip in Darkroom &#x27;79">Try a test strip →</a><button class="inspect" data-project="darkroom" aria-haspopup="dialog" aria-label="Inspect featured project Darkroom &#x27;79"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button></div></figcaption></figure><figure class="slide" hidden>
@@ -69,6 +125,43 @@
       <figcaption><div><p>Industrial diagnostics <span>/</span> 95 tests</p><h2>BenchTrace 24V</h2></div><div class="viewer-actions"><a class="play-link" href="./play/benchtrace-24v/" aria-label="Play live: BenchTrace 24V">Play live →</a><button class="inspect" data-project="benchtrace" aria-haspopup="dialog" aria-label="Inspect featured project BenchTrace 24V"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button></div></figcaption></figure><figure class="slide" hidden>
       <div class="specimen"><img src="assets/thumbs/relay.webp" alt="An exposed copper winding surrounds the iron core beneath the moving armature." loading="lazy" decoding="async"></div>
       <figcaption><div><p>Electrical mechanisms <span>/</span> 59 tests</p><h2>Relay &amp; Flux</h2></div><div class="viewer-actions"><a class="play-link" href="./play/relay-and-flux/" aria-label="Play live: Relay &amp; Flux">Play live →</a><button class="inspect" data-project="relay" aria-haspopup="dialog" aria-label="Inspect featured project Relay &amp; Flux"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button></div></figcaption></figure></div><div class="viewer-foot"><div class="ticks" aria-hidden="true"></div><div class="stepper"><button type="button" aria-label="Previous flagship"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" aria-label="Next flagship"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div></div></section></section>
+<section id="skyletter" class="af-feature" aria-labelledby="sky-title">
+  <figure style="position:relative">
+  <video style="width:100%;aspect-ratio:16/9;object-fit:cover;height:auto;display:block;border-radius:4px;background:#050918" width="1280" height="720" controls playsinline preload="none" aria-label="Skyletter, a 30-second light show with instrumental music" poster="assets/og/skyletter.jpg" src="play/skyletter/Skyletter.mp4"></video>
+  <button hidden type="button" aria-label="Play the Skyletter film with music" style="position:absolute;inset:0;width:100%;display:flex;align-items:end;padding:4%;border-radius:4px">
+   <span style="display:inline-flex;align-items:center;gap:9px;border-radius:30px;padding:10px 17px;background:#f7f5ee;color:#222923;font-size:15px;font-weight:650"><svg aria-hidden="true" viewBox="0 0 14 16" width="14" height="16"><path d="M2 1V15L13 8Z" fill="currentColor"/></svg>Watch 30s</span>
+  </button>
+  </figure>
+  <script>
+  (()=>{
+    const v=document.querySelector('#skyletter video'), start=v.nextElementSibling;
+    const ready=()=>{v.controls=false;start.hidden=false}
+    ready()
+    start.addEventListener('click',()=>{v.controls=true;start.hidden=true;v.focus();v.play().catch(ready)})
+    v.addEventListener('ended',()=>{v.currentTime=0;ready()})
+  })()
+  </script>
+  <div class="af-story">
+    <h2 id="sky-title">Skyletter<span>.</span></h2>
+    <p>I turned 6,656 points of light into a 30-second show you can give someone. Watch the whale become a butterfly, then draw the last scene by hand.</p>
+    <div class="af-actions">
+      <a class="play-link" href="./play/skyletter/">Open Skyletter <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" fill="none" stroke-width="1.7"/></svg></a>
+      <a class="play-link" href="./play/skyletter/#paths">Explore the light map <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" fill="none" stroke-width="1.7"/></svg></a>
+    </div>
+    <p>Open <a style="color:var(--rust);text-decoration:underline;text-underline-offset:.18em;font-weight:650" href="./play/skyletter/#river">the paper boat</a> and write back. In <a style="color:var(--rust);text-decoration:underline;text-underline-offset:.18em;font-weight:650" href="./play/skyletter/#lighthouse">the lighthouse reply</a>, the last drawing becomes the first scene.</p>
+    <details><summary>How a light finds its place</summary>
+      <p>I split both shapes along the same axis and match their halves until each light has one destination. From whale to butterfly, the median straight-line distance is 51.7% shorter than in a fixed shuffle. <a class="play-link" href="./play/skyletter/#follow" style="color:var(--rust);text-decoration:underline">Follow one light</a> through the change or open the map to check all 6,656 pairs.</p>
+      <p><a style="color:var(--rust);text-decoration:underline" class="play-link" href="./play/skyletter/#write">Write the finale</a> and choose Keep to save a playable letter, a postcard or a movie on supported devices.</p>
+      <p><a href="play/skyletter/Inside-Skyletter.mp4" style="color:var(--rust);text-decoration:underline">Watch Inside Skyletter</a> (30 seconds). The last frame carries the paper boat letter. Save the film and select it in Open card, or <a style="color:var(--rust);text-decoration:underline" href="./play/skyletter/#river">open the letter here</a>.</p>
+    </details>
+    <a class="play-link af-flight" href="./play/skyletter/#postcard">
+      <img src="play/skyletter/postcard.webp" alt="" width="900" height="600" loading="lazy">
+      <span>Try a postcard<small>Pick a cover and play the show tucked inside the code.</small></span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
 <section id="afterlight" class="af-feature" aria-labelledby="af-name">
   <figure class="af-compare">
     <img src="assets/og/afterlight.jpg" alt="Stars circle Polaris above Kestrel Island and a lighthouse during a three-hour exposure." width="1200" height="630" loading="lazy">
