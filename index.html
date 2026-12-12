@@ -69,6 +69,41 @@
       <figcaption><div><p>Industrial diagnostics <span>/</span> 95 tests</p><h2>BenchTrace 24V</h2></div><div class="viewer-actions"><a class="play-link" href="./play/benchtrace-24v/" aria-label="Play live: BenchTrace 24V">Play live →</a><button class="inspect" data-project="benchtrace" aria-haspopup="dialog" aria-label="Inspect featured project BenchTrace 24V"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button></div></figcaption></figure><figure class="slide" hidden>
       <div class="specimen"><img src="assets/thumbs/relay.webp" alt="An exposed copper winding surrounds the iron core beneath the moving armature." loading="lazy" decoding="async"></div>
       <figcaption><div><p>Electrical mechanisms <span>/</span> 59 tests</p><h2>Relay &amp; Flux</h2></div><div class="viewer-actions"><a class="play-link" href="./play/relay-and-flux/" aria-label="Play live: Relay &amp; Flux">Play live →</a><button class="inspect" data-project="relay" aria-haspopup="dialog" aria-label="Inspect featured project Relay &amp; Flux"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button></div></figcaption></figure></div><div class="viewer-foot"><div class="ticks" aria-hidden="true"></div><div class="stepper"><button type="button" aria-label="Previous flagship"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" aria-label="Next flagship"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div></div></section></section>
+<section id="skyletter" class="af-feature" aria-labelledby="sky-title">
+  <figure style="position:relative">
+  <video style="width:100%;aspect-ratio:16/9;object-fit:cover;height:auto;display:block;border-radius:4px;background:#050918" width="1280" height="720" controls playsinline preload="none" aria-label="Skyletter, a 30-second light show with instrumental music" poster="assets/og/skyletter.jpg" src="play/skyletter/Skyletter.mp4"></video>
+  <button hidden type="button" aria-label="Play the Skyletter film with music" style="position:absolute;inset:0;width:100%;display:flex;align-items:end;padding:4%;border-radius:4px">
+   <span style="display:inline-flex;align-items:center;gap:9px;border-radius:30px;padding:10px 17px;background:#f7f5ee;color:#222923;font-size:15px;font-weight:650"><svg aria-hidden="true" viewBox="0 0 14 16" width="14" height="16"><path d="M2 1V15L13 8Z" fill="currentColor"/></svg>Watch 30s</span>
+  </button>
+  </figure>
+  <script>
+  (()=>{
+    const v=document.querySelector('#skyletter video'), start=v.nextElementSibling;
+    const ready=()=>{v.controls=false;start.hidden=false}
+    ready()
+    start.addEventListener('click',()=>{v.controls=true;start.hidden=true;v.focus();v.play().catch(ready)})
+    v.addEventListener('ended',()=>{v.currentTime=0;ready()})
+  })()
+  </script>
+  <div class="af-story">
+    <h2 id="sky-title">Skyletter<span>.</span></h2>
+    <p>I turned 6,656 points of light into a 30-second show you can give someone. Watch the whale become a butterfly, then draw the last scene by hand.</p>
+    <div class="af-actions">
+      <a class="play-link" href="./play/skyletter/">Open Skyletter <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" fill="none" stroke-width="1.7"/></svg></a>
+      <a class="play-link" href="./play/skyletter/#follow">Follow one light <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" fill="none" stroke-width="1.7"/></svg></a>
+    </div>
+    <details><summary>How a light finds its place</summary>
+      <p>Each shape has the same number of points. I split both shapes along a shared axis, match the halves and keep splitting until each point has exactly one destination. In Follow a light, drag the timeline to see its path. Tap another point to switch.</p>
+      <p><a style="color:var(--rust);text-decoration:underline" class="play-link" href="./play/skyletter/#write">Write the finale</a> and choose Keep. The browser can save the show with its music in one HTML file, render a still or, on supported devices, make an MP4.</p>
+    </details>
+    <a class="play-link af-flight" href="./play/skyletter/#postcard">
+      <img src="play/skyletter/postcard.webp" alt="" width="900" height="600" loading="lazy">
+      <span>Try a postcard<small>Pick a cover and play the show tucked inside the code.</small></span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
 <section id="afterlight" class="af-feature" aria-labelledby="af-name">
   <figure class="af-compare">
     <img src="assets/og/afterlight.jpg" alt="Stars circle Polaris above Kestrel Island and a lighthouse during a three-hour exposure." width="1200" height="630" loading="lazy">
