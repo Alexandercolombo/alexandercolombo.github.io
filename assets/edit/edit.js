@@ -121,9 +121,10 @@
     status.textContent = text;
     $("manual-link").hidden = true;
   }
+  const poster = window.createPoster({panel, $, edit, byId, parse, video, remember});
   function remember() {
     try {
-      history.replaceState(history.state, "", "#cut/" + edit());
+      history.replaceState(history.state, "", (poster.active() ? "#poster/" : "#cut/") + edit());
     } catch {}
   }
   function reflect() {
@@ -218,11 +219,12 @@
   }
   function lock(value) {
     waiting = value;
-    play.disabled = seek.disabled = save.disabled = value;
+    play.disabled = seek.disabled = save.disabled = $("make-poster").disabled = value;
     wait.hidden = !value;
     reflect();
   }
   function fail() {
+    poster.hide();
     wait.textContent = "Preview unavailable";
     lock(true);
     save.disabled = !mediaURL;
@@ -234,6 +236,7 @@
     );
   }
   async function rebuild(time = 0) {
+    poster.hide();
     const current = ++version;
     reading++;
     video.pause();
@@ -269,6 +272,10 @@
     if (!mediaURL || video.currentSrc !== mediaURL) return;
     lock(false);
     paint(video.currentTime);
+    if (wantsPoster) {
+      wantsPoster = false;
+      poster.show();
+    }
   });
   video.addEventListener("error", () => {
     if (mediaURL && video.error) fail();
@@ -386,6 +393,11 @@
     target = 0;
     rebuild();
   };
+  let wantsPoster = false;
+  $("make-poster").onclick = () => {
+    reading++;
+    poster.show();
+  };
   save.onclick = () => {
     if (!mediaURL) return;
     const a = document.createElement("a");
@@ -394,7 +406,7 @@
     panel.append(a);
     a.click();
     a.remove();
-    showMessage("Use Open MP4 here to edit the original download again.");
+    showMessage("Use Open edit here to edit the original download again.");
   };
   $("read-film").onclick = () => {
     video.pause();
@@ -406,6 +418,17 @@
     if (!file) return;
     const attempt = ++reading;
     try {
+      const saved = await poster.read(file);
+      if (attempt !== reading) return;
+      if (saved) {
+        poster.restore(saved);
+        shots = saved.state.ids;
+        score.value = saved.state.theme;
+        target = 0;
+        wantsPoster = true;
+        rebuild();
+        return;
+      }
       const tail = await file.slice(-104).arrayBuffer();
       if (attempt !== reading) return;
       const text = new TextDecoder().decode(tail).replace(/\0+$/, "");
@@ -418,6 +441,8 @@
         throw Error();
       const state = parse(text.slice(4 + prefix.length));
       if (!state) throw Error();
+      poster.clear();
+      wantsPoster = false;
       shots = state.ids;
       score.value = state.theme;
       target = 0;
@@ -426,7 +451,7 @@
     } catch {
       if (attempt === reading)
         showMessage(
-          "Choose an original MP4 saved in this editor. Your reel hasn’t changed.",
+          "Choose an original MP4 or poster PNG saved here. Your reel hasn’t changed.",
         );
     }
   };
@@ -468,6 +493,8 @@
   }
   function close() {
     if (!panel.open) return;
+    wantsPoster = false;
+    poster.hide();
     version++;
     reading++;
     video.pause();
@@ -477,7 +504,7 @@
     mediaURL = null;
     panel.close();
     panel.remove();
-    if (location.hash === "#cut" || location.hash.startsWith("#cut/")) {
+    if (/^#(cut|poster)(\/|$)/.test(location.hash)) {
       try {
         history.replaceState(history.state, "", previous || "#reel");
       } catch {}
@@ -485,9 +512,11 @@
     }
   }
   function route() {
-    if (location.hash === "#cut" || location.hash.startsWith("#cut/")) {
-      const state = parse(location.hash.slice(5));
-      const invalid = location.hash !== "#cut" && !state;
+    const match = location.hash.match(/^#(cut|poster)(?:\/(.*))?$/);
+    if (match) {
+      const state = parse(match[2] || "");
+      const invalid = match[2] !== undefined && !state;
+      wantsPoster = match[1] === "poster" && !invalid;
       target = 0;
       show(state);
       if (invalid)
@@ -504,7 +533,8 @@
   $("close-cut").onclick = close;
   panel.oncancel = (e) => {
     e.preventDefault();
-    close();
+    if (poster.active()) poster.back();
+    else close();
   };
   window.addEventListener("hashchange", route);
   document.addEventListener("visibilitychange", () => {

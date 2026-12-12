@@ -1,0 +1,317 @@
+.edit #poster {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(350px, 0.86fr);
+  align-items: center;
+  gap: clamp(30px, 5vw, 88px);
+  width: min(100%, 1152px);
+  margin: clamp(22px, 4vh, 44px) auto 0;
+}
+.print-bed {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+#artwork {
+  display: block;
+  aspect-ratio: 4/5;
+  width: min(100%, max(422px, 64dvh));
+  box-shadow: 0 18px 50px #01050d9c;
+}
+#develop {
+  position: absolute;
+  text-align: center;
+  padding: 28px;
+}
+.edit #back-cut {
+  color: var(--bright);
+}
+.edit #back-cut:hover {
+  color: var(--paper);
+}
+.print-tools {
+  min-width: 0;
+}
+.edit .print-tools > label,
+.edit .print-tools legend {
+  display: block;
+  padding: 0;
+  margin: 0 0 10px;
+  font: 650 19px/1.25 var(--sans);
+  letter-spacing: -0.024em;
+}
+.print-tools #print-title {
+  width: 100%;
+  height: 54px;
+  padding: 0 14px;
+  font: 640 24px/1 var(--sans);
+  letter-spacing: -0.03em;
+  color: var(--paper);
+  border: 1px solid #61758d;
+  border-radius: 5px;
+  background: #111e30;
+  caret-color: var(--bright);
+}
+#print-title::placeholder {
+  color: var(--sub);
+}
+.edit .print-tools fieldset {
+  position: relative;
+  padding: 0;
+  margin: clamp(17px, 3.25vh, 32px) 0 0;
+  border: 0;
+  min-width: 0;
+}
+#print-palette {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.edit [data-stock] {
+  min-height: 46px;
+  border: 1px solid #52647b;
+  border-radius: 5px;
+}
+.edit [data-stock]::before {
+  content: "";
+  width: 17px;
+  height: 21px;
+  background: #f7f1df;
+  border: 1px solid #ffffff70;
+}
+.edit [data-stock="ink"]::before {
+  background: #101d34;
+}
+.edit [data-stock="poppy"]::before {
+  background: #c13721;
+}
+.edit [data-stock][aria-pressed="true"] {
+  outline: 2px solid var(--bright);
+  outline-offset: -2px;
+  background: #211f21;
+}
+.edit #reset-stills {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  color: var(--bright);
+  font-size: 14px;
+}
+.edit .print-frame {
+  display: grid;
+  grid-template-columns: 31% minmax(0, 1fr) 54px;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  border-top: 1px solid var(--line);
+}
+.edit .print-frame label {
+  justify-content: flex-start;
+}
+.print-frame span {
+  font: 14px var(--mono);
+  color: var(--sub);
+  text-align: right;
+}
+.edit .print-frame input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  cursor: pointer;
+  height: 44px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(
+      to right,
+      var(--bright) var(--pos),
+      #58697c var(--pos)
+    )
+    center/100% 3px no-repeat;
+  accent-color: var(--bright);
+}
+.print-frame input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+}
+.edit #save-print {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 18px;
+  background: var(--bright);
+  color: var(--night);
+  border-radius: 5px;
+  font-size: 17px;
+  font-weight: 750;
+  margin-top: clamp(14px, 2.7vh, 26px);
+}
+.edit #save-print:not(:disabled):hover {
+  background: var(--paper);
+}
+#save-print span {
+  margin-left: auto;
+  font: 14px var(--mono);
+}
+.edit #print-note {
+  margin: 12px 0 0;
+  color: var(--sub);
+  font-size: 15px;
+  line-height: 1.45;
+  min-height: 2.9em;
+}
+.edit :is(#poster input, #poster button, #make-poster):focus-visible {
+  outline: 3px solid #9ed9ff;
+  outline-offset: 3px;
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .edit .shell:has(#poster:not([hidden])) {
+    width: 94%;
+  }
+}
+@media (max-width: 760px) {
+  .edit #poster {
+    display: block;
+    margin-top: 12px;
+  }
+  .edit .edit-bar:has(#back-cut:not([hidden])) {
+    min-height: 54px;
+  }
+  .edit .print-bed {
+    margin-bottom: 16px;
+  }
+  .edit .print-tools {
+    margin: 0 auto;
+    max-width: 450px;
+  }
+  #artwork {
+    width: min(100%, max(206px, calc(80svh - 350px)), 375px);
+  }
+  .edit #back-cut {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .edit .print-tools > label,
+  .edit .print-tools legend {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+  .print-tools #print-title {
+    height: 46px;
+    font-size: 20px;
+  }
+  .edit #reset-stills {
+    top: -41px;
+  }
+  .edit .print-frame {
+    grid-template-columns: 105px minmax(0, 1fr) 48px;
+    gap: 7px;
+  }
+  .edit .print-frame label {
+    font-size: 14px;
+  }
+}
+@media (max-width: 520px), (min-width: 901px) and (max-width: 990px) {
+  .edit .edit-output label {
+    display: none;
+  }
+  .edit #make-poster svg {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  .edit .edit-output {
+    gap: 4px;
+  }
+  .edit #save-cut {
+    padding-inline: 10px;
+  }
+  .edit #save-cut svg {
+    display: none;
+  }
+}
+@media (max-width: 374px) {
+  .edit #copy-cut {
+    min-width: 36px;
+  }
+  .edit #save-cut,
+  .edit #make-poster,
+  .edit #cut-score {
+    font-size: 14px;
+  }
+  .edit #cut-score {
+    padding-inline: 4px;
+  }
+  .edit [data-stock] {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .edit #print-palette {
+    gap: 6px;
+  }
+}
+.edit #cut-mode {
+  color: var(--paper);
+}
+
+@media (max-width: 760px) {
+  .edit .print-tools {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 12px;
+  }
+  .edit .print-tools > label {
+    margin-bottom: 0;
+    font-size: 15px;
+  }
+  .edit .print-tools fieldset {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .print-tools #print-title {
+    height: 44px;
+  }
+  .edit #print-palette legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .edit [data-stock] {
+    min-height: 44px;
+  }
+  .edit #print-frames {
+    margin-top: 6px;
+  }
+  .edit #print-frames legend {
+    margin-bottom: 10px;
+  }
+  .edit #reset-stills {
+    top: -44px;
+  }
+  .edit .print-frame {
+    min-height: 44px;
+  }
+  .edit #save-print {
+    margin: 0;
+    grid-column: 1/-1;
+    min-height: 48px;
+  }
+  .edit #print-note {
+    grid-column: 1/-1;
+    margin: 0;
+    font-size: 14px;
+    min-height: 0;
+  }
+}
+@media (max-width: 374px) {
+  .edit #back-cut svg {
+    display: none;
+  }
+  .edit #back-cut {
+    letter-spacing: -0.025em;
+  }
+}
