@@ -155,3 +155,50 @@
 .af-actions .play-link {
   gap: 5px;
 }
+.af-story .af-flight {
+  display: flex;
+  width: 100%;
+  gap: 17px;
+  margin-top: 17px;
+  color: var(--ink);
+  padding-top: 15px;
+  border-top: 1px solid var(--rule);
+  white-space: normal;
+  font: bold clamp(21px, 1.7vw, 28px)/1.2 var(--sans);
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+.af-flight img {
+  width: 31%;
+  max-width: 175px;
+  height: auto;
+  border-radius: 4px;
+}
+.af-flight small {
+  display: block;
+  font: 500 14px/1.3 var(--sans);
+  color: var(--soft);
+  letter-spacing: 0;
+  margin-top: 4px;
+}
+.af-flight svg {
+  margin-left: auto;
+  width: 32px;
+  color: var(--rust);
+  flex-shrink: 0;
+}
+.af-flight:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 980px) {
+  .af-story .af-flight {
+    gap: 10px;
+  }
+  .af-flight small {
+    font-size: 12px;
+  }
+  .af-flight svg {
+    width: 25px;
+  }
+}
