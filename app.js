@@ -5,6 +5,7 @@ if (location.protocol === 'file:') {
   const templates = [...document.querySelectorAll('template')];
   for (const root of [document, ...templates.map(template => template.content)]) {
     for (const link of root.querySelectorAll('.play-link')) {
+      if (link.protocol !== 'file:') continue;
       link.setAttribute('href', link.getAttribute('href').replace(/\/(?=#|$)/, '/index.html'));
     }
   }
@@ -25,6 +26,9 @@ for (const list of document.querySelectorAll('[role="tablist"]')) {
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
       if (!gallery) document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+    if (!gallery && location.hash === '#resume-motion' && selected.dataset.key !== 'motion') {
+      history.replaceState(history.state, '', '#resume');
     }
     if (gallery) {
       for (const card of cards) card.hidden = selected.dataset.key !== 'all' && card.dataset.lens !== selected.dataset.key;
@@ -150,3 +154,30 @@ dialog.addEventListener('input', event => {
   if (event.target.matches('[data-check]')) updateHandoff();
 });
 document.querySelector('.print').addEventListener('click', () => window.print());
+
+// A shared role link should reveal the right résumé before printing or downloading.
+function showLinkedResume() {
+  if (location.hash !== '#resume-motion') return;
+  document.getElementById('role-tab-motion').click();
+  document.getElementById('resume').scrollIntoView({behavior:'instant'});
+}
+window.addEventListener('hashchange', showLinkedResume);
+showLinkedResume();
+
+const productFilm = document.querySelector('.product-player video');
+const startProductFilm = productFilm.nextElementSibling;
+productFilm.controls = false;
+startProductFilm.hidden = false;
+startProductFilm.addEventListener('click', () => {
+  productFilm.controls = true;
+  startProductFilm.hidden = true;
+  productFilm.focus({preventScroll:true});
+  productFilm.play().catch(() => productFilm.focus({preventScroll:true}));
+});
+// Keep the project reel and other films from talking over each other.
+document.addEventListener('play', event => {
+  if (!(event.target instanceof HTMLVideoElement) || event.target.closest('.viewer')) return;
+  document.querySelectorAll('video').forEach(other => {
+    if (other !== event.target && !other.paused) other.pause();
+  });
+}, true);
